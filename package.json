@@ -7,7 +7,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/shakeeb416/mergeboard.git"
+    "url": "git+https://github.com/shakeeb416/MergeBoard.git"
   },
   "main": "index.ts",
   "scripts": {
@@ -16,7 +16,10 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "relay": "tsx server/relay.ts",
+    "relay:dev": "tsx watch server/relay.ts",
+    "test": "tsx --test tests/**/*.test.ts",
     "typecheck": "tsc --noEmit",
+    "typecheck:server": "tsc --noEmit -p server/tsconfig.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
@@ -52,10 +55,12 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@types/node": "^22.20.1",
     "@types/react": "~19.2.2",
     "@types/ws": "^8.5.13",
     "@typescript-eslint/eslint-plugin": "^8.67.0",
     "@typescript-eslint/parser": "^8.67.0",
+    "babel-preset-expo": "^57.0.7",
     "eslint": "^9.39.5",
     "eslint-config-expo": "^57.0.1",
     "prettier": "^3.9.6",
