@@ -87,6 +87,10 @@ export default function HomeScreen() {
           </Pressable>
         </View>
 
+        <Pressable style={styles.scanButton} onPress={() => router.push('/scan')}>
+          <Text style={styles.scanButtonText}>Scan a QR invite instead</Text>
+        </Pressable>
+
         {recentRooms.length > 0 && (
           <View style={styles.recentSection}>
             <Text style={styles.recentTitle}>Recent boards</Text>
@@ -185,6 +189,17 @@ const styles = StyleSheet.create({
   joinButtonText: {
     color: '#FFFFFF',
     fontWeight: '700',
+  },
+  scanButton: {
+    marginTop: 16,
+    alignItems: 'center',
+    paddingVertical: 8,
+  },
+  scanButtonText: {
+    color: '#4B5563',
+    fontSize: 13,
+    fontWeight: '600',
+    textDecorationLine: 'underline',
   },
   recentSection: {
     marginTop: 40,
