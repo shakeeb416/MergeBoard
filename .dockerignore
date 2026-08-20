@@ -1,0 +1,15 @@
+node_modules
+.expo
+.git
+.github
+android
+ios
+dist
+web-build
+app
+components
+lib
+shims
+tests
+assets
+*.md
