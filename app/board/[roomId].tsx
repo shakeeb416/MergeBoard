@@ -1,10 +1,11 @@
 import { useLocalSearchParams, useNavigation } from 'expo-router';
-import { useEffect, useLayoutEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DrawingCanvas } from '@/components/board/Canvas';
 import { PresenceStack } from '@/components/board/PresenceStack';
+import { ShareSheet } from '@/components/board/ShareSheet';
 import { StickyNote } from '@/components/board/StickyNote';
 import { SyncStatusBadge } from '@/components/board/SyncStatusBadge';
 import { Toolbar } from '@/components/board/Toolbar';
@@ -30,9 +31,17 @@ function BoardScreenInner({ roomId }: { roomId: string }) {
   const { room, notes, strokes, syncState } = useBoardRoom(roomId);
   const { tool, penColor, selectedNoteId, setTool, setPenColor, setSelectedNoteId } =
     useBoardUiStore();
+  const [shareVisible, setShareVisible] = useState(false);
 
   useLayoutEffect(() => {
-    navigation.setOptions({ title: roomId });
+    navigation.setOptions({
+      title: roomId,
+      headerRight: () => (
+        <Pressable onPress={() => setShareVisible(true)} hitSlop={12}>
+          <Text style={styles.shareLink}>Share</Text>
+        </Pressable>
+      ),
+    });
   }, [navigation, roomId]);
 
   // Deselect whatever note was selected when switching away from the
@@ -95,6 +104,8 @@ function BoardScreenInner({ roomId }: { roomId: string }) {
         penColor={penColor}
         onPenColorChange={setPenColor}
       />
+
+      <ShareSheet roomId={roomId} visible={shareVisible} onClose={() => setShareVisible(false)} />
     </View>
   );
 }
@@ -113,6 +124,11 @@ const styles = StyleSheet.create({
   loadingText: {
     color: '#6B7280',
     fontSize: 14,
+  },
+  shareLink: {
+    color: '#F9FAFB',
+    fontSize: 15,
+    fontWeight: '700',
   },
   topBar: {
     position: 'absolute',
