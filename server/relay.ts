@@ -28,6 +28,7 @@
  * relay, which is the whole point of the project.
  */
 import { createServer, type Server } from 'node:http';
+import { fileURLToPath } from 'node:url';
 
 import { WebSocket, WebSocketServer } from 'ws';
 
@@ -139,7 +140,18 @@ export function createRelayServer(port = 0): Promise<RelayServer> {
 
 // CLI entry point — `npm run relay`. Guarded so importing this module from
 // a test doesn't also start listening on the configured port.
-const isMainModule = process.argv[1] && import.meta.url === `file://${process.argv[1]}`;
+//
+// This has to go through fileURLToPath rather than a naive
+// `file://${process.argv[1]}` string build: on Windows, import.meta.url is a
+// proper file:// URL (`file:///C:/Users/.../relay.ts`, forward slashes,
+// percent-encoded), while process.argv[1] is a native OS path
+// (`C:\Users\...\relay.ts`, backslashes). Comparing those directly as
+// strings never matches on Windows, so this guard silently evaluated to
+// false and `npm run relay` exited immediately without ever calling
+// createRelayServer — no error, no "listening" log, nothing. Converting
+// both sides to the same native-path representation makes the comparison
+// platform-agnostic.
+const isMainModule = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMainModule) {
   void createRelayServer(Number(process.env.RELAY_PORT ?? 4444));
 }
